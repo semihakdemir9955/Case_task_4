@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Интерактивный калькулятор</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #e0eafc; background: linear-gradient(to right, #cfdef3, #e0eafc); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .calculator { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 350px; text-align: center; }
+        .inputs { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        input { width: 45%; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; text-align: center; }
+        .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        button { padding: 15px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background-color: #4CAF50; color: white; transition: 0.2s; font-weight: bold; }
+        button:hover { background-color: #45a049; }
+        button:active { transform: scale(0.98); }
+        #result-window { padding: 20px; font-size: 24px; font-weight: bold; background-color: #f1f1f1; border-radius: 8px; color: #333; min-height: 30px; word-wrap: break-word; }
+        .error { color: red !important; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <h2>Калькулятор</h2>
+        <div class="inputs">
+            <input type="text" id="num1" placeholder="Число 1">
+            <input type="text" id="num2" placeholder="Число 2">
+        </div>
+        <div class="buttons">
+            <button id="btn-sum">Сумма</button>
+            <button id="btn-sub">Разность</button>
+            <button id="btn-mul">Произведение</button>
+            <button id="btn-div">Деление</button>
+        </div>
+        <div id="result-window">Результат</div>
+    </div>
+
+    <script>
+        const input1 = document.getElementById('num1');
+        const input2 = document.getElementById('num2');
+        const resultWindow = document.getElementById('result-window');
+
+        
+        const add = (a, b) => a + b;
+        const subtract = (a, b) => a - b;
+        const multiply = (a, b) => a * b;
+        const divide = (a, b) => a / b;
+
+        
+        function calculate(operation) {
+            const val1 = input1.value.trim();
+            const val2 = input2.value.trim();
+
+            
+            if (val1 === '' || val2 === '' || isNaN(val1) || isNaN(val2)) {
+                resultWindow.innerHTML = '<span class="error">Ошибка: Введите корректные числа!</span>';
+                return;
+            }
+
+            const a = parseFloat(val1);
+            const b = parseFloat(val2);
+            let res;
+
+            switch(operation) {
+                case 'sum': res = add(a, b); break;
+                case 'sub': res = subtract(a, b); break;
+                case 'mul': res = multiply(a, b); break;
+                case 'div':
+                    if (b === 0) {
+                        resultWindow.innerHTML = '<span class="error">Ошибка: Деление на ноль!</span>';
+                        return;
+                    }
+                    res = divide(a, b);
+                    break;
+            }
+
+           
+            resultWindow.innerHTML = parseFloat(res.toFixed(4));
+            resultWindow.classList.remove('error');
+        }
+
+        
+        document.getElementById('btn-sum').addEventListener('click', () => calculate('sum'));
+        document.getElementById('btn-sub').addEventListener('click', () => calculate('sub'));
+        document.getElementById('btn-mul').addEventListener('click', () => calculate('mul'));
+        document.getElementById('btn-div').addEventListener('click', () => calculate('div'));
+    </script>
+</body>
+</html>
